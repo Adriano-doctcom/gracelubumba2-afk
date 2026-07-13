@@ -1,0 +1,315 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "Times New Roman", Times, "Times New Roman PS", Baskerville, Georgia, serif;
+}
+
+*, html, body, select, input, button, textarea {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Force elegant mono for codes, status lines, and numeric figures where specified */
+.font-mono, code, pre, .mono-data {
+  font-family: "JetBrains Mono", ui-monospace, monospace !important;
+}
+
+/* Official administrative printable documents can retain Times New Roman for classical gravity */
+.printable-document, .printable-document *, .printable-document table, .printable-document th, .printable-document td {
+  font-family: "Times New Roman", Times, serif !important;
+}
+
+@media print {
+  /* Screen UI element exclusions */
+  header,
+  footer,
+  .print-hide,
+  .no-print,
+  button,
+  form,
+  select,
+  input,
+  .demo-panel,
+  .badge-instruction,
+  .welcome-banner,
+  .lookup-card,
+  .candidate-selection {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  /* Page container structure overrides */
+  html, body {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    font-size: 11px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #root {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-shadow: none !important;
+  }
+
+  /* Official document sheet layout */
+  .printable-document {
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background-color: #ffffff !important;
+  }
+
+  /* Table rules for printers */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+  }
+
+  th, td {
+    padding: 5px 8px !important;
+    border: 1px solid #1e293b !important; /* Bold high contrast borders for physical printers */
+    color: #000000 !important;
+  }
+
+  /* Watermark or stamp details */
+  .print-force-color {
+    color-scheme: light !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Define exact paper metrics */
+  @page {
+    size: A4 portrait;
+    margin: 12mm 12mm 12mm 12mm;
+  }
+}
+
+/* ==========================================
+   THEME SOMBRE DE SÉCURITÉ GEMA MANIEMA
+   ========================================== */
+.dark-theme {
+  --bg-color: #0b0f19;
+  --card-bg: #161f30;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: #24324d;
+  background-color: #0b0f19 !important;
+  color: #f1f5f9 !important;
+}
+
+.dark-theme,
+.dark-theme body,
+.dark-theme main,
+.dark-theme #root,
+.dark-theme div.min-h-screen {
+  background-color: #0b0f19 !important;
+}
+
+.dark-theme header {
+  background-color: #161f30 !important;
+  border-color: #24324d !important;
+}
+
+.dark-theme header span,
+.dark-theme header div {
+  color: #f8fafc !important;
+}
+
+.dark-theme header button {
+  color: #94a3b8 !important;
+}
+
+.dark-theme header button:hover {
+  background-color: #24324d !important;
+  color: #f8fafc !important;
+}
+
+.dark-theme header .text-gray-600 {
+  color: #cbd5e1 !important;
+}
+
+.dark-theme header .bg-blue-50 {
+  background-color: #1e293b !important;
+  color: #60a5fa !important;
+}
+
+.dark-theme .bg-white,
+.dark-theme .bg-white\/50 {
+  background-color: #161f30 !important;
+  color: #f1f5f9 !important;
+  border-color: #24324d !important;
+}
+
+.dark-theme .bg-slate-50,
+.dark-theme .bg-gray-50,
+.dark-theme .bg-gray-55,
+.dark-theme .bg-slate-100,
+.dark-theme .bg-gray-100 {
+  background-color: #0b0f19 !important;
+  color: #f1f5f9 !important;
+  border-color: #24324d !important;
+}
+
+.dark-theme .text-gray-900,
+.dark-theme .text-gray-950,
+.dark-theme .text-slate-900,
+.dark-theme .text-slate-950,
+.dark-theme h1,
+.dark-theme h2,
+.dark-theme h3,
+.dark-theme h4,
+.dark-theme h5,
+.dark-theme h6,
+.dark-theme strong {
+  color: #f8fafc !important;
+}
+
+.dark-theme .text-gray-500,
+.dark-theme .text-slate-500,
+.dark-theme .text-gray-600,
+.dark-theme .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+.dark-theme .text-gray-750,
+.dark-theme .text-gray-800,
+.dark-theme .text-slate-700,
+.dark-theme .text-slate-850 {
+  color: #cbd5e1 !important;
+}
+
+.dark-theme .border,
+.dark-theme .border-gray-150,
+.dark-theme .border-gray-200,
+.dark-theme .border-slate-200,
+.dark-theme .border-slate-100 {
+  border-color: #24324d !important;
+}
+
+.dark-theme select,
+.dark-theme input,
+.dark-theme textarea {
+  background-color: #161f30 !important;
+  color: #f1f5f9 !important;
+  border-color: #24324d !important;
+}
+
+.dark-theme select option {
+  background-color: #161f30 !important;
+  color: #f1f5f9 !important;
+}
+
+.dark-theme .shadow-sm,
+.dark-theme .shadow-xs,
+.dark-theme .shadow-md,
+.dark-theme .shadow-2xl,
+.dark-theme .shadow-3xs {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Maintain proper contrasts for links/primary badges in dark theme */
+.dark-theme .text-blue-600 {
+  color: #60a5fa !important;
+}
+.dark-theme .text-indigo-600 {
+  color: #818cf8 !important;
+}
+.dark-theme .text-emerald-650 {
+  color: #34d399 !important;
+}
+.dark-theme .bg-blue-50 {
+  background-color: #172554 !important;
+  color: #93c5fd !important;
+}
+.dark-theme .bg-indigo-50 {
+  background-color: #1e1b4b !important;
+  color: #c7d2fe !important;
+}
+.dark-theme .bg-emerald-50 {
+  background-color: #064e3b !important;
+  color: #a7f3d0 !important;
+}
+.dark-theme .bg-red-50 {
+  background-color: #450a0a !important;
+  color: #fca5a5 !important;
+}
+.dark-theme .bg-slate-50 {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+.dark-theme .bg-amber-50 {
+  background-color: #451a03 !important;
+  color: #fde68a !important;
+}
+.dark-theme .text-indigo-900 {
+  color: #c7d2fe !important;
+}
+.dark-theme .text-indigo-700 {
+  color: #a5b4fc !important;
+}
+.dark-theme .text-blue-700 {
+  color: #93c5fd !important;
+}
+.dark-theme .text-emerald-800 {
+  color: #a7f3d0 !important;
+}
+.dark-theme .text-teal-850 {
+  color: #99f6e4 !important;
+}
+.dark-theme .text-blue-800 {
+  color: #93c5fd !important;
+}
+.dark-theme .text-amber-800 {
+  color: #fde68a !important;
+}
+.dark-theme .text-purple-705 {
+  color: #e9d5ff !important;
+}
+.dark-theme .text-purple-900 {
+  color: #f3e8ff !important;
+}
+.dark-theme .text-orange-750 {
+  color: #fed7aa !important;
+}
+.dark-theme .text-orange-800 {
+  color: #fed7aa !important;
+}
+.dark-theme .text-sky-800 {
+  color: #bae6fd !important;
+}
+.dark-theme .bg-indigo-650 {
+  background-color: #4f46e5 !important;
+}
+.dark-theme .bg-amber-650 {
+  background-color: #d97706 !important;
+}
+

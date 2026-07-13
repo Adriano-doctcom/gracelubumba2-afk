@@ -1,0 +1,10 @@
+{
+  "name": "Gestion des Écoles du Maniema",
+  "description": "Plateforme web dynamique de gestion, consultation et administration des résultats scolaires et palmarès des écoles de la province du Maniema (GEMa).",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
